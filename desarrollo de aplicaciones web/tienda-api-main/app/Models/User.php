@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -22,7 +21,17 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'career_id',
+        'terms_accepted', // Correcto: Agregado para permitir el registro
     ];
+
+    /**
+     * Define la relación con el modelo Career.
+     */
+    public function career()
+    {
+        return $this->belongsTo(Career::class);
+    } // <-- Eliminado el punto y coma que sobraba aquí
 
     /**
      * The attributes that should be hidden for serialization.
